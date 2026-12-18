@@ -15,6 +15,9 @@
   - `src/generators/s00map/part1.js` … `tools/shakai/makemap.js` が作る地図データ(手で直さない。annotate もしない)
   - 学年: 1・2 = さきどり社会(`s1saki.js`、id は e1・e2)、3〜6 = 小学校(`s3`〜`s6`、e3〜e6)、7 = 中学 地理(`sct`、ct)、8 = 中学 歴史(`srk`、rk)、9 = 中学 公民(`skm`、km)、21〜27 = 特別支援の段階(`szstage.js`)
   - 年表のできごと `HIST` は `s6.js`(中学歴史でも使う)
+  - せかいの こっき(2026-12-19、ちびむす「国旗カード カタカナ版」にならう):国の一覧 `content/s0kuni.js`(197か国・五十音順・番号=カードの番号)、国旗の絵 `src/generators/s00flag`(`node tools/shakai/makeflags.js` で作る。flag-icons の 4:3。大きい SVG は WebP に)、問題 `content/s1kokki.js`
+    - e2-05 せかいの こっき(こっきクイズ・こっきの はなし・くにと しゅと)、e2-06 こっきカード(1まい10か国、切って やまおり。`per: 10`・`starts`・`perMax: 197`・`fromLabel` で「はじめの ばんごう」と まいすうを えらぶ。template の変更は `tools/shakai/patch_kokki.py`)
+    - 特別支援:小学部3段階に 2つとも、中学部2段階に 国旗カード
 - 問題の書き方(bank): 1行1問 `むずかしさ|問い|答え`
   - `（　　　）` は答えの四角、`=正しい|ちがう|…` はえらぶ、`>1番目|2番目|…` はならべる
   - `2|〜（　　　）〜（　　　）〜|答え1|答え2|-まぎらわしいことば` は〔ことば〕からえらぶ穴うめ

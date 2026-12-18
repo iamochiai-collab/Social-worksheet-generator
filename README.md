@@ -40,6 +40,7 @@
   - `s0lib2.js` … 社会の図の道具 `SD`(地図記号・方位・日本地図・世界地図・雨温図・グラフ・三権分立など)
   - `s1saki.js`(小1・2)、`s3`〜`s6`(小3〜6)、`sct`(地理)、`srk`(歴史)、`skm`(公民)、`szstage`(特別支援の段階)
 - `tools/shakai/makemap.js` … 地図のデータ(jpn-atlas・world-atlas)から `src/generators/s00map/part1.js` を作る
+- `tools/shakai/makeflags.js` … 国旗の絵(flag-icons)から `src/generators/s00flag/part1.js` を作る(国の一覧は `content/s0kuni.js`)
 - `tools/rika/annotate.js` … content に ふりがな `{漢字|かな}` をつけて `src/generators/<名前>/part1.js` に書き出す。読みのまちがいは `tools/rika/yomi.txt` で直す
 - `src/template.html` … アプリ本体(理科プリントのものを `tools/shakai/patch_template.py` で社会用にしたもの)
 - `tools/build.py` … 1 ファイルにまとめて `docs/index.html`(公開用)と `build/test.html`(検査用)を作る
@@ -61,3 +62,4 @@ node tools/rika/render.js build/test.html e4-01 figure normal 2 1 out/a-   # 画
 
 プログラムは MIT ライセンスです(LICENSE)。`assets/chara/`(キャラクター)、`assets/pic/`(イラスト)、`assets/icon/`(アイコン・共有画像)は MIT の外です。
 地図のデータ: 日本は jpn-atlas(国土地理院「地球地図日本」をもとにしたもの)、世界は world-atlas(Natural Earth、パブリックドメイン)。
+国旗の絵: flag-icons(https://github.com/lipis/flag-icons、MIT ライセンス)。
