@@ -915,6 +915,7 @@ ruby rt { font-size: 0.5em; letter-spacing: 0; font-weight: normal; }
 .key-note .kn-tag { display: inline-block; background: var(--key); color: #fff; border-radius: 1.5mm; padding: 0 1.8mm; font-size: 9.5pt; margin-right: 2mm; vertical-align: 1pt; }
 .keyed .key-note { display: block; }
 .fig-wrap { position: relative; max-width: 100%; display: flow-root; }
+.fig-top { margin: 0 0 4mm; }
 .side .fig-wrap { flex: none; }
 .side .fig-wrap > .figure, .side .fig-wrap > .key-fig > .figure { max-width: none; }
 .item.has-hissan > .fig-wrap { flex: 1 1 0; min-width: 0; }
@@ -35555,9 +35556,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const calc = calcHtml(wk, policy, wk ? shiki ? "{式|しき}・{考|かんが}え{方|かた}" : "{考|かんが}え{方|かた}" : "", note);
       return `
       <section class="block word"${da}>
-        <div class="block-head">${no}<span class="block-text">${tk(a.text)}</span>${s.pointsEach ? `<span class="points">${t(`(${s.pointsEach}{点|てん})`, policy)}</span>` : ""}</div>
+        ${p.figTop ? `<div class="fig-top">${fig(p, K?.kfig)}</div>` : ""}<div class="block-head">${no}<span class="block-text">${tk(a.text)}</span>${s.pointsEach ? `<span class="points">${t(`(${s.pointsEach}{点|てん})`, policy)}</span>` : ""}</div>
         ${hintHtml}
-        ${p.side ? `<div class="side">${fig(p, K?.kfig)}${workspaceHtml(ws, policy, p, K?.lines)}</div>${calc}` : `${fig(p, K?.kfig)}${calc}
+        ${p.side ? `<div class="side">${fig(p, K?.kfig)}${workspaceHtml(ws, policy, p, K?.lines)}</div>${calc}` : `${p.figTop ? "" : fig(p, K?.kfig)}${calc}
         ${workspaceHtml(ws, policy, p, K?.lines)}`}
         ${a.need ? `<div class="ans-under">${t("{答|こた}え", policy)} ${tk(a.box)}</div>` : ""}
         ${wk ? "" : note}

@@ -55,7 +55,7 @@ pe|ペルー|スペインご|オラ|マチュ・ピチュ|セビーチェ|アン
     const at = cut.length ? cut.reduce((b, i) => (Math.abs(i - a.length / 2) < Math.abs(b - a.length / 2) ? i : b)) : Math.ceil(a.length / 2);
     return [a.slice(0, at).join("").trim(), a.slice(at).join("").trim()];
   }
-  const W = 172, LW = 66, RX = 70, RW = W - RX - 1, LBL = 27, RH = 10;
+  const W = 172, LW = 66, RX = 70, RW = W - RX - 1, LBL = 30, RH = 10;
   function card(k) {
     const rows = [
       ["くにの なまえ", k.name, true],
@@ -67,9 +67,8 @@ pe|ペルー|スペインご|オラ|マチュ・ピチュ|セビーチェ|アン
       ["たべもの", k.food],
       ["ひとこと", k.hito]
     ];
-    const H = rows.length * RH;
-    let raw = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H + 3}" rx="2.5" fill="#fffdf3" stroke="#c9a227" stroke-width="0.6"/>`;
     const items = [];
+    let raw = "";
     // こっき(4:3)
     const fw = 56, fh = fw * 0.75, fx = (LW - fw) / 2 + 2, fy = 3;
     items.push({ t: "image", href: FLAG[k.code], x: fx, y: fy, w: fw, h: fh });
@@ -79,23 +78,25 @@ pe|ペルー|スペインご|オラ|マチュ・ピチュ|セビーチェ|アン
     const mx = 3, my = fy + fh + 4;
     raw += `<g transform="translate(${mx},${my})">${m.items[0].svg}</g>`;
     for (const it of m.items.slice(1)) items.push({ ...it, x: it.x + mx, y: it.y + my });
-    items.push(T(mx + 1, my + m.h + 3.6, "★…この くにの ばしょ", 2.8, { anchor: "start", color: "#555" }));
+    items.push(T(mx + 1, my + m.h + 3.8, "★…この くにの ばしょ", 3, { anchor: "start", color: "#555" }));
+    const H = Math.max(rows.length * RH + 4, my + m.h + 6);
+    raw = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="2.5" fill="#fffdf3" stroke="#c9a227" stroke-width="0.6"/>` + raw;
     // ひょう
     rows.forEach(([lab, val, big], i) => {
       const y = 2 + i * RH;
       raw += `<rect x="${RX}" y="${y}" width="${LBL}" height="${RH}" fill="#fbeec2" stroke="#b08d1e" stroke-width="0.3"/>`;
       raw += `<rect x="${RX + LBL}" y="${y}" width="${RW - LBL}" height="${RH}" fill="#fff" stroke="#b08d1e" stroke-width="0.3"/>`;
-      items.push(T(RX + LBL / 2, y + RH / 2 + 1.1, lab, fitSize(lab, LBL - 2, 3.3), { bold: true }));
+      items.push(T(RX + LBL / 2, y + RH / 2 + 1.1, lab, fitSize(lab, LBL - 2.5, 3.6), { bold: true }));
       const room = RW - LBL - 4, cx = RX + LBL + 2.5, max = big ? 5.6 : 4.6;
       if (fitSize(val, room, max) >= 3.6) {
         const sz = fitSize(val, room, max);
         items.push(T(cx, y + RH / 2 + sz * 0.36, val, sz, { anchor: "start", bold: !!big }));
       } else {
         const [a, b] = split2(val), sz = Math.min(3.8, fitSize(a, room, 3.8), fitSize(b, room, 3.8));
-        items.push(T(cx, y + RH / 2 - 0.6, a, sz, { anchor: "start" }), T(cx, y + RH / 2 + sz + 0.2, b, sz, { anchor: "start" }));
+        items.push(T(cx, y + RH / 2 - 0.6, a, sz, { anchor: "start" }), T(cx, y + RH / 2 + sz - 0.2, b, sz, { anchor: "start" }));
       }
     });
-    return { type: "draw", w: W, h: H + 4, scaleK: 1, items: [{ t: "raw", svg: raw }, ...items] };
+    return { type: "draw", w: W, h: H, scaleK: 1, items: [{ t: "raw", svg: raw }, ...items] };
   }
 
   // ===== もんだい =====
@@ -120,19 +121,22 @@ pe|ペルー|スペインご|オラ|マチュ・ピチュ|セビーチェ|アン
   const kuniFig = figs("e2.kuniJoho", [1, 2, 3].map((lv) => ({ lv, make: (rng, p) => {
     const code = p.kuni && BY[p.kuni] ? p.kuni : rng.pick(poolOf(lv === 3 ? 2 : lv));
     const k = BY[code];
-    let keys, text = "うえの カードを よんで、もんだいに こたえましょう。";
+    let keys, text = "カードを よんで、もんだいに こたえましょう。";
     if (lv === 1) {
       keys = rng.shuffle(["cap", "food", "place", "hello"]).slice(0, 3);
       // 〔ことば〕(こたえ + ほかの くにの ことば 2つ)
       const o = rng.pick(INFO.filter((x) => x.code !== code));
       const words = rng.shuffle([...keys.map((q) => Q[q](k)[1]), ...rng.shuffle(keys.map((q) => Q[q](o)[1]).filter((w) => !keys.some((q) => Q[q](k)[1] === w))).slice(0, 2)]);
-      text = "うえの カードを よんで、こたえを 〔ことば〕から えらんで かきましょう。[[br]]〔ことば〕" + words.join(" ／ ");
+      text = "カードを よんで、こたえを 〔ことば〕から えらんで かきましょう。[[br]]〔ことば〕" + words.join(" ／ ");
     } else if (lv === 2) keys = rng.shuffle(KEYS.slice()).slice(0, 5);
     else keys = rng.shuffle(KEYS.slice()).slice(0, 4);
     const qs = keys.map((q) => Q[q](k));
     if (lv === 3) qs.push(...rng.shuffle([tf(rng, k, true), tf(rng, k, false)]));
     return { fig: card(k), text, qs, key: `${lv}${code}:${keys.join()}`, side: false };
   } })), { vary: false });
+  // カードを 文より 上に 出す(上に じょうほう、下で こたえる)
+  const gen0 = kuniFig.generate;
+  kuniFig.generate = function (rng, p, ctx) { return { ...gen0.call(this, rng, p, ctx), figTop: true }; };
   // くにを えらぶ(おまかせ = ★に あわせて えらぶ)。s1saki.js の 小単元で つかう
   KUNI_JOHO_OPT = [{ key: "kuni", label: "くに", choices: [["auto", "おまかせ"], ...INFO.slice().sort((a, b) => a.no - b.no).map((k) => [k.code, k.name])] }];
   return [kuniFig];
