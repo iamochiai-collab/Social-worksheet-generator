@@ -3,7 +3,7 @@
 // プリントの 上に くにの じょうほうカード(こっき・ちず・しゅと・ことば など)、下の もんだいは カードを みれば こたえられる(よみとり)
 var KUNI_JOHO_OPT = [];
 var s1kunijoho = (() => {
-  const { figs, T, LV } = RK;
+  const { figs, T, LV, noRuby } = RK;
   const { worldMap } = SD;
   const K = (c) => KUNI_BY[c];
 
@@ -40,7 +40,8 @@ sa|サウジアラビア|アラビアご|アッサラーム・アライクム|�
 nl|オランダ|オランダご|ハロー|キンデルダイクの ふうしゃ|チーズ|チューリップの はなが ゆうめいな くに|2
 pe|ペルー|スペインご|オラ|マチュ・ピチュ|セビーチェ|アンデスの やまが ある くに|2
 `.trim().split("\n").map((l) => {
-    const [code, map, kotoba, hello, place, food, hito, lv] = l.trim().split("|");
+    // ちずの なまえ(漢字)に ふりがなが つくので、さきに ふりがなを とってから わける
+    const [code, map, kotoba, hello, place, food, hito, lv] = noRuby(l.trim()).split("|");
     return { code, map, kotoba, hello, place, food, hito, lv: Number(lv), ...K(code) };
   });
   const BY = Object.fromEntries(INFO.map((k) => [k.code, k]));
