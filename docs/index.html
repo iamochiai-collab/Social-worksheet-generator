@@ -35370,9 +35370,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   lb|アラビアご|アッサラーム・アライクム|||こっきに レバノンスギの きが かかれて いる|3
   `.trim().split("\n").map((l) => {
       const [code, kotoba, hello, place, food, hito, lv] = noRuby(l.trim()).split("|").map((s) => s.trim());
-      const nb = (KMAP[code].nb || []).map((c) => KUNI_BY[c].name);
-      return { code, kotoba, hello, place, food, hito, lv: Number(lv), ...KUNI_BY[code], nb };
+      return { code, kotoba, hello, place, food, hito, lv: Number(lv), ...KUNI_BY[code] };
     });
+    // となりの くには、よく しられた 国から ならべる
+    const LVOF = Object.fromEntries(INFO.map((k) => [k.code, k.lv]));
+    for (const k of INFO) k.nb = (KMAP[k.code].nb || []).slice().sort((a, b) => LVOF[a] - LVOF[b]).map((c) => KUNI_BY[c].name);
     const BY = Object.fromEntries(INFO.map((k) => [k.code, k]));
     // となりの くに(3つまで)
     const nbText = (k) => (k.nb.length ? k.nb.slice(0, 3).join("・") + (k.nb.length > 3 ? " など" : "") : "なし(うみに かこまれて いる)");
