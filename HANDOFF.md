@@ -45,6 +45,8 @@
   - プリントの 左下に 学年と 教科(`sheet.subLabel` = 学年の note。特別支援の 段階には 出さない)
   - 地図記号カード(`content/s3zcard.js`、3年 e3-09。中学部1段階にも):ちびむすの「地図記号 学習カード・かるた」に ならって、こっきカードと 同じ 形(1まい10まい、左に 記号・右に 名前と もとに なった もの)。27こ・3まい
 
+- 余白(2026-12-20、`tools/shakai/patch_margin.py`):紙の まわりの 余白 `--margin` を 14mm → 11mm(ちびむすは 9〜10mm)。カード(`cards`)だけの プリントは 答えの ページと QR を つけない
+
 ## 3. 検査(変えたら必ず)
 ```sh
 node tools/rika/annotate.js && python3 tools/build.py

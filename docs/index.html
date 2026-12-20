@@ -30,7 +30,7 @@
   --light: #999;
   --paper-w: 210mm;
   --paper-h: 297mm;
-  --margin: 14mm;
+  --margin: 11mm;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -40923,6 +40923,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // 図の答え(グラフをかく・図のとおり など)は、答えの図があれば文にしなくてよい
   var FIG_ONLY = /^(?:[右下上左]の)?(?:グラフ|図|表)(?:のとおり|のよう)?。?$/;
   function sheetHtml(sheet, { policy, withAnswers, gradeLabel, hints = false, answerMode = "key", trace = false, ansQr = false }) {
+    // 切って つかう カードだけの プリントは、答えの ページと QRコードを つけない
+    if (sheet.sections.length && sheet.sections.every((s) => s.problems.every((p) => p.cards))) {
+      withAnswers = false;
+      ansQr = "";
+    }
     const hintShown = new Set();
     const yoji = sheet.grade === 0 || sheet.kind === "yoji";
     const keyMode = !!withAnswers && answerMode !== "list" && sheet.answerStyle !== "filled" && !yoji;
@@ -46976,6 +46981,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // ===== あたらしく なったこと(ホームの上)。あたらしい ものを 上に 足していく。ボタンで その プリントへ とぶ =====
   // { d:日づけ, t:文, g:学年/段階, unit, sub:小単元(0=単元のまま), kind, opts:{設定}, domain:分野べつを ひらく }
   var CHANGES = [
+    { d: "26/12/20", t: "紙の まわりの 余白を 14mm から 11mm に しました(ちびむすドリルなどと おなじくらい)。字の 大きさは そのままで、書く ところや 図が すこし 広く なります。切って つかう カードの プリントには、答えの ページと 答えの QRコードを つけないように しました", tag: "プリント" },
     { d: "26/12/20", t: "1まいの プリントに 同じ 問題が 2回 出ないように しました(ちがう 問題が なくなったら、くり返さずに そこで 止めます)。となりに 同じ 絵が ならばないように し、プリントの 左下に 学年と 教科を 入れました(特別支援の 段階には 入れません)", tag: "プリント" },
     { d: "26/12/20", t: "地図記号カード:27この 地図記号を 切って おって はる カード(ちびむす風・1まい10まい。うらに 名前と もとに なった もの)。かるたにも なります", g: 3, unit: "e3-09", sub: 1, kind: "figure" },
     { d: "26/12/19", t: "タブレットで とく:ホームの「タブレットで とく」に すると、単元の ボタンで 画面に 1問ずつ 出て、その場で ○×が つけられます(理科プリントと おなじ)", tag: "べんり" },
