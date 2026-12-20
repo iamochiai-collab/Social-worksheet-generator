@@ -342,7 +342,7 @@ var s5 = (() => {
   return [world, worldFig, land, climate, climateFig, life, rice, riceFig, fish, food, foodFig, car, industry, industryFig, info, env, termQ];
 })();
 var e5Grade = RK.grade(5, "小学5年 社会", [
-  ["e5-01", "世界の中の国土", "国土", [["大陸と海洋・日本の位置", "e5.world", "w"], ["世界地図", "e5.worldFig", "f"], ["5年の用語 一問一答", "e5.termQ", "d"]]],
+  ["e5-01", "世界の中の国土", "国土", [["大陸と海洋・日本の位置", "e5.world", "w"], ["世界地図", "e5.worldFig", "f"], ["用語 一問一答", "e5.termQ", "d"]]],
   ["e5-02", "国土の地形の特色", "国土", [["山地・川・平野", "e5.land", "w"]]],
   ["e5-03", "国土の気候の特色", "国土", [["日本の気候", "e5.climate", "w"], ["雨温図", "e5.climateFig", "f"]]],
   ["e5-04", "特色ある地いきのくらし", "国土", [["あたたかい土地・寒い土地・低い土地・高い土地", "e5.life", "w"]]],
