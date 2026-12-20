@@ -36205,7 +36205,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const { SYM_NAMES, sym, symFrom } = SD;
     const PER = 10, CW = 84, CH = 42;
     const ALL = SYM_NAMES.slice();
-    const plain = (s) => String(s).replace(/\{([^{}|]+)\|[^{}]*\}/g, "$1");
+    // 文字数は ふりがなの 方で 数える(まだ ならって いない 漢字は ひらがなで 出るので、ながい 方に あわせる)
+    const plain = (s) => String(s).replace(/\{([^{}|]+)\|([^{}]*)\}/g, (m, k, r) => (r.length > k.length ? r : k));
     const fit = (s, room, max) => Math.min(max, room / Math.max(1, [...plain(s)].length));
     // もとに なった もの:ながいときは 2行に(「の」の あとか まんなかで わける)
     function lines2(s, room) {
