@@ -41739,10 +41739,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     reSegT = setTimeout(reSeg, 120);
   });
   // ===== 写真の プリント(教材庫の「歴史の写真さがし」を ひらく) =====
-  // 単元 → [時代の 番号(むこうの ERAS), 地域]
-  var PHOTO_UNITS = { "e6-12": [0, "日本"], "e6-13": [1, "日本"], "e6-14": [3, "日本"], "e6-15": [4, "日本"], "rk-12": [0, ""], "rk-13": [0, ""], "rk-14": [1, ""], "rk-15": [2, ""], "rk-16": [3, ""], "rk-17": [4, ""] };
+  // 単元 → [時代の 番号(むこうの ERAS), 地域, 1=できごとの 一らんを ひらく(「先に写真を確認」の できごとしか ない ところ)]
+  var PHOTO_UNITS = { "e6-12": [0, "日本"], "e6-13": [1, "日本", 1], "e6-14": [3, "日本"], "e6-15": [4, "日本"], "rk-12": [0, ""], "rk-13": [0, ""], "rk-14": [1, ""], "rk-15": [2, ""], "rk-16": [3, ""], "rk-17": [4, ""] };
   var photoUrl = (make, era, area) => "https://iamochiai-collab.github.io/megane-print/shashin/?from=shakai" + (make ? "&make=quiz" : "") + (era != null ? `&era=${era}` : "") + (area ? `&area=${encodeURIComponent(area)}` : "");
-  var photoBtn = (u2) => PHOTO_UNITS[u2.id] ? `<a class="uk k-photo" href="${photoUrl(1, ...PHOTO_UNITS[u2.id])}" title="写真を 見て、なんの できごとかを あてる プリント">なんの写真？</a>` : "";
+  var photoBtn = (u2) => {
+    const x = PHOTO_UNITS[u2.id];
+    return x ? `<a class="uk k-photo" href="${photoUrl(x[2] ? 0 : 1, x[0], x[1])}" title="${x[2] ? "写真を えらんで、読みとる プリント" : "写真を 見て、なんの できごとかを あてる プリント"}">${x[2] ? "写真を 読みとる" : "なんの写真？"}</a>` : "";
+  };
   var hasPhoto = (g3) => (GRADES[g3]?.units ?? []).some((u2) => PHOTO_UNITS[u2.id] || /^日本の歴史.*現代/.test(rubyBase(u2.name)));
   var photoCard = (g3, name) => `<div class="ucard photo">
         <div class="ucard-head"><span class="uno extra">写</span><span class="uname">${name || "写真で まなぶ 歴史"}</span></div>
