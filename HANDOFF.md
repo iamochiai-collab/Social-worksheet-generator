@@ -47,6 +47,8 @@
 
 - 余白(2026-12-20、`tools/shakai/patch_margin.py`):紙の まわりの 余白 `--margin` を 14mm → 11mm(ちびむすは 9〜10mm)。カード(`cards`)だけの プリントは 答えの ページと QR を つけない
 
+- 写真の プリント(2026-12-26、`tools/shakai/patch_photo.py`):教材庫の「歴史の写真さがし」(megane-print/shashin)を 小6・中学歴史の 単元の「なんの写真？」と「写真で まなぶ 歴史」カードから ひらく。写真(Wikimedia Commons を その場で 読む)と 問題は むこうに ある。時代の 番号は `PHOTO_UNITS`。ネットが ないと 使えない
+
 ## 3. 検査(変えたら必ず)
 ```sh
 node tools/rika/annotate.js && python3 tools/build.py
